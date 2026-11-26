@@ -2,6 +2,17 @@
 # Ubuntu workstation bootstrapper
 # Interactive, repeatable, and safe to run again.
 
+# Run only when first_initialize is explicitly exported as true.
+# When sourced, `return` keeps the current terminal open.
+# When executed directly, `exit` ends only this script process.
+if [[ ${first_initialize:-false} != true ]]; then
+  if [[ ${BASH_SOURCE[0]} != "$0" ]]; then
+    return 0
+  else
+    exit 0
+  fi
+fi
+
 set -Eeuo pipefail
 IFS=$'\n\t'
 
