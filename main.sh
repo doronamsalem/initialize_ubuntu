@@ -26,14 +26,15 @@ alias gitlog="git log --oneline"
 alias reset='git reset HEAD~1'
 alias clone="git clone"
 alias pull="git pull"
-  # auto git add, commit, push script
-  lazyManWork=$(find $COUSTOM_CONFIGURATION_DIR -type f -name git_shortcut.sh)
-  alias gitit='source ${lazyManWork}'
 
-# change layout script bind to f10 key
-changeLayout=$(find $COUSTOM_CONFIGURATION_DIR -type f -name change_layout.sh)
-bind '"\e[21~":"source ${changeLayout}\n"'
+# auto git add, commit, push script
+lazyManWork=$(find $COUSTOM_CONFIGURATION_DIR -type f -name git_shortcut.sh)
+alias gitit='source ${lazyManWork}'
+
+## change layout script bind to f10 key
+#changeLayout=$(find $COUSTOM_CONFIGURATION_DIR -type f -name change_layout.sh)
+#bind '"\e[21~":"source ${changeLayout}\n"'
 
 # softwares installations
 softwares_installations=$(find $COUSTOM_CONFIGURATION_DIR -type f -name softwares.sh)
-source ${softwares_installations}
+#bash ${softwares_installations}
