@@ -1,11 +1,10 @@
 # For first activation, execute:
-# 1. echo -e '\n#my changes \nexport COUSTOM_CONFIGURATION_DIR=<permenent/path/to/initialize_ubuntu/dir> \nsource $COUSTOM_CONFIGURATION_DIR/main.sh' >> ~/.bashrc
+# 1. echo -e '\n#my changes \nexport COUSTOM_CONFIGURATION_DIR=<permenent/path/to/initialize_ubuntu/> \nbash $COUSTOM_CONFIGURATION_DIR/main.sh' >> ~/.bashrc
 #    change: <permenent/path/to/initialize_ubuntu/dir>
-# 2. set first_initialize=true
+# 2. export first_initialize=true && bash $COUSTOM_CONFIGURATION_DIR/main.sh
 # 3. start new shell session
 
 #!/bin/bash
-export first_initialize=false
 
 #useful aliases
 alias vpnout='f5fpc -o'
@@ -37,4 +36,4 @@ alias gitit='source ${lazyManWork}'
 
 # softwares installations
 softwares_installations=$(find $COUSTOM_CONFIGURATION_DIR -type f -name softwares.sh)
-#bash ${softwares_installations}
+bash ${softwares_installations}
