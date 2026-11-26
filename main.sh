@@ -1,5 +1,5 @@
-# For first activation, execute:
-# 1. echo -e '\n#my changes \nexport COUSTOM_CONFIGURATION_DIR=<permenent/path/to/initialize_ubuntu/> \nbash $COUSTOM_CONFIGURATION_DIR/main.sh' >> ~/.bashrc
+# For first activation, execute the following:
+# 1. echo -e '\n#my changes \nexport COUSTOM_CONFIGURATION_DIR=<permenent/path/to/initialize_ubuntu/> \nsource $COUSTOM_CONFIGURATION_DIR/main.sh' >> ~/.bashrc
 #    change: <permenent/path/to/initialize_ubuntu/dir>
 # 2. export first_initialize=true && bash $COUSTOM_CONFIGURATION_DIR/main.sh
 # 3. start new shell session
