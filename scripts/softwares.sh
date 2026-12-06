@@ -92,6 +92,8 @@ version_of() {
     telegram) snap_version telegram-desktop || true ;;
     chrome) google-chrome --version 2>/dev/null || true ;;
     zoom) dpkg-query -W -f='${Version}' zoom 2>/dev/null || true ;;
+    copyq) dpkg-query -W -f='${Version}' copyq 2>/dev/null || true ;;
+    flameshot) dpkg-query -W -f='${Version}' flameshot 2>/dev/null || true ;;
   esac
 }
 
@@ -243,6 +245,9 @@ install_chrome() {
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "$deb"
   rm -f "$deb"
 }
+install_copyq() { apt_install_latest copyq; }
+install_flameshot() { apt_install_latest flameshot; }
+
 install_zoom() {
   [[ $ARCH == amd64 ]] || die "Zoom's Ubuntu .deb is only supported here on amd64."
   local deb; deb=$(mktemp --suffix=.deb)
@@ -251,12 +256,13 @@ install_zoom() {
   rm -f "$deb"
 }
 
-readonly -a ITEMS=(helm kubectl docker python3 ansible terraform k9s vscode whatsapp telegram chrome zoom)
+readonly -a ITEMS=(helm kubectl docker python3 ansible terraform k9s vscode whatsapp telegram chrome zoom copyq flameshot)
 declare -A LABELS=(
   [helm]="Helm" [kubectl]="kubectl" [docker]="Docker Engine + Compose"
   [python3]="Python 3" [ansible]="Ansible (pipx)" [terraform]="Terraform"
   [k9s]="K9s" [vscode]="Visual Studio Code" [whatsapp]="WhatsApp Desktop Linux (community)"
   [telegram]="Telegram Desktop" [chrome]="Google Chrome" [zoom]="Zoom"
+  [copyq]="CopyQ" [flameshot]="Flameshot"
 )
 declare -A SELECTED=()
 declare -a SUCCEEDED=() FAILED=()
@@ -320,6 +326,8 @@ remove_whatsapp()  { snap list whatsapp-desktop-linux >/dev/null 2>&1 && sudo sn
 remove_telegram()  { snap list telegram-desktop >/dev/null 2>&1 && sudo snap remove telegram-desktop || true; }
 remove_chrome()    { remove_apt_packages google-chrome-stable; }
 remove_zoom()      { remove_apt_packages zoom; }
+remove_copyq()     { remove_apt_packages copyq; }
+remove_flameshot() { remove_apt_packages flameshot; }
 
 print_menu() {
   clear 2>/dev/null || true
@@ -398,6 +406,8 @@ validate_installed() {
     telegram)  snap list telegram-desktop >/dev/null 2>&1 ;;
     chrome)    command -v google-chrome >/dev/null 2>&1 ;;
     zoom)      dpkg-query -W -f='${db:Status-Abbrev}' zoom 2>/dev/null | grep -q '^ii' ;;
+    copyq)     command -v copyq >/dev/null 2>&1 ;;
+    flameshot) command -v flameshot >/dev/null 2>&1 ;;
     *)         return 1 ;;
   esac
 }

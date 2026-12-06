@@ -9,10 +9,13 @@
 #useful aliases
 alias vpnout='f5fpc -o'
 alias c='clear'
-alias k='kubectl'
 alias context='kubectl config use-context'
 alias namespace='kubectl config set-context --current --namespace'
 alias get-contexts='kubectl config get-contexts'
+
+source <(kubectl completion bash)
+alias k='kubectl'
+complete -F __start_kubectl k
 
 # git shortcut
 alias ga='git add'
