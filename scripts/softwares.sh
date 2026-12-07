@@ -94,6 +94,7 @@ version_of() {
     zoom) dpkg-query -W -f='${Version}' zoom 2>/dev/null || true ;;
     copyq) dpkg-query -W -f='${Version}' copyq 2>/dev/null || true ;;
     flameshot) dpkg-query -W -f='${Version}' flameshot 2>/dev/null || true ;;
+    libreoffice) dpkg-query -W -f='${Version}' libreoffice 2>/dev/null || true ;;
   esac
 }
 
@@ -247,6 +248,7 @@ install_chrome() {
 }
 install_copyq() { apt_install_latest copyq; }
 install_flameshot() { apt_install_latest flameshot; }
+install_libreoffice() { apt_install_latest libreoffice; }
 
 install_zoom() {
   [[ $ARCH == amd64 ]] || die "Zoom's Ubuntu .deb is only supported here on amd64."
@@ -256,13 +258,13 @@ install_zoom() {
   rm -f "$deb"
 }
 
-readonly -a ITEMS=(helm kubectl docker python3 ansible terraform k9s vscode whatsapp telegram chrome zoom copyq flameshot)
+readonly -a ITEMS=(helm kubectl docker python3 ansible terraform k9s vscode whatsapp telegram chrome zoom copyq flameshot libreoffice)
 declare -A LABELS=(
   [helm]="Helm" [kubectl]="kubectl" [docker]="Docker Engine + Compose"
   [python3]="Python 3" [ansible]="Ansible (pipx)" [terraform]="Terraform"
   [k9s]="K9s" [vscode]="Visual Studio Code" [whatsapp]="WhatsApp Desktop Linux (community)"
   [telegram]="Telegram Desktop" [chrome]="Google Chrome" [zoom]="Zoom"
-  [copyq]="CopyQ" [flameshot]="Flameshot"
+  [copyq]="CopyQ" [flameshot]="Flameshot" [libreoffice]="LibreOffice"
 )
 declare -A SELECTED=()
 declare -a SUCCEEDED=() FAILED=()
@@ -328,6 +330,7 @@ remove_chrome()    { remove_apt_packages google-chrome-stable; }
 remove_zoom()      { remove_apt_packages zoom; }
 remove_copyq()     { remove_apt_packages copyq; }
 remove_flameshot() { remove_apt_packages flameshot; }
+remove_libreoffice() { remove_apt_packages libreoffice; }
 
 print_menu() {
   clear 2>/dev/null || true
@@ -408,6 +411,7 @@ validate_installed() {
     zoom)      dpkg-query -W -f='${db:Status-Abbrev}' zoom 2>/dev/null | grep -q '^ii' ;;
     copyq)     command -v copyq >/dev/null 2>&1 ;;
     flameshot) command -v flameshot >/dev/null 2>&1 ;;
+    libreoffice) command -v libreoffice >/dev/null 2>&1 ;;
     *)         return 1 ;;
   esac
 }
